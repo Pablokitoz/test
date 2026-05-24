@@ -7,6 +7,7 @@ import {
   RefreshControl,
   Alert,
   SafeAreaView,
+  TouchableOpacity,
 } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { api } from '@/src/utils/api';
