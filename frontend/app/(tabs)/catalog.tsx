@@ -117,6 +117,7 @@ export default function CatalogScreen() {
       />
 
       <TouchableOpacity
+        testID="catalog-add-fab"
         style={styles.fab}
         onPress={() => router.push('/add-clothes' as any)}
       >

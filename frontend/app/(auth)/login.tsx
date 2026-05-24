@@ -58,6 +58,7 @@ export default function LoginScreen() {
           <View style={styles.inputContainer}>
             <Ionicons name="mail" size={20} color={COLORS.textSecondary} style={styles.inputIcon} />
             <TextInput
+              testID="login-email-input"
               style={styles.input}
               placeholder="Email"
               value={email}
@@ -71,6 +72,7 @@ export default function LoginScreen() {
           <View style={styles.inputContainer}>
             <Ionicons name="lock-closed" size={20} color={COLORS.textSecondary} style={styles.inputIcon} />
             <TextInput
+              testID="login-password-input"
               style={styles.input}
               placeholder="Mot de passe"
               value={password}
@@ -81,6 +83,7 @@ export default function LoginScreen() {
           </View>
 
           <TouchableOpacity
+            testID="login-submit-button"
             style={[styles.button, loading && styles.buttonDisabled]}
             onPress={handleLogin}
             disabled={loading}
@@ -91,10 +94,11 @@ export default function LoginScreen() {
           </TouchableOpacity>
 
           <TouchableOpacity
+            testID="go-to-register-button"
             style={styles.linkButton}
             onPress={() => router.push('/(auth)/register')}
           >
-            <Text style={styles.linkText}>Pas encore de compte? S'inscrire</Text>
+            <Text style={styles.linkText}>Pas encore de compte? S&apos;inscrire</Text>
           </TouchableOpacity>
         </View>
       </ScrollView>

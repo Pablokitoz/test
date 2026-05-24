@@ -1,5 +1,5 @@
 import React, { createContext, useContext, useState, useEffect, ReactNode } from 'react';
-import * as storage from '@/src/utils/storage';
+import { storage } from '@/src/utils/storage';
 import { api } from '@/src/utils/api';
 
 interface User {
@@ -30,12 +30,12 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   const loadStoredAuth = async () => {
     try {
-      const storedToken = await storage.getItem('auth_token');
-      const storedUser = await storage.getItem('user');
+      const storedToken = await storage.getItem('auth_token', '');
+      const storedUserStr = await storage.getItem('user', '');
       
-      if (storedToken && storedUser) {
-        setToken(storedToken);
-        setUser(JSON.parse(storedUser));
+      if (storedToken && storedUserStr) {
+        setToken(storedToken as string);
+        setUser(JSON.parse(storedUserStr as string));
       }
     } catch (error) {
       console.error('Error loading auth:', error);

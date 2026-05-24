@@ -1,7 +1,6 @@
-import Constants from 'expo-constants';
-import * as storage from '@/src/utils/storage';
+import { storage } from '@/src/utils/storage';
 
-const API_URL = Constants.expoConfig?.extra?.EXPO_PUBLIC_BACKEND_URL || process.env.EXPO_PUBLIC_BACKEND_URL;
+const API_URL = process.env.EXPO_PUBLIC_BACKEND_URL;
 
 interface RequestOptions {
   method?: string;
@@ -10,7 +9,7 @@ interface RequestOptions {
 }
 
 async function request(endpoint: string, options: RequestOptions = {}) {
-  const token = await storage.getItem('auth_token');
+  const token = await storage.getItem('auth_token', '');
   
   const headers: Record<string, string> = {
     'Content-Type': 'application/json',

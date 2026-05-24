@@ -64,6 +64,7 @@ export default function RegisterScreen() {
           <View style={styles.inputContainer}>
             <Ionicons name="person" size={20} color={COLORS.textSecondary} style={styles.inputIcon} />
             <TextInput
+              testID="register-name-input"
               style={styles.input}
               placeholder="Nom"
               value={name}
@@ -75,6 +76,7 @@ export default function RegisterScreen() {
           <View style={styles.inputContainer}>
             <Ionicons name="mail" size={20} color={COLORS.textSecondary} style={styles.inputIcon} />
             <TextInput
+              testID="register-email-input"
               style={styles.input}
               placeholder="Email"
               value={email}
@@ -88,6 +90,7 @@ export default function RegisterScreen() {
           <View style={styles.inputContainer}>
             <Ionicons name="lock-closed" size={20} color={COLORS.textSecondary} style={styles.inputIcon} />
             <TextInput
+              testID="register-password-input"
               style={styles.input}
               placeholder="Mot de passe (min. 6 caractères)"
               value={password}
@@ -98,6 +101,7 @@ export default function RegisterScreen() {
           </View>
 
           <TouchableOpacity
+            testID="register-submit-button"
             style={[styles.button, loading && styles.buttonDisabled]}
             onPress={handleRegister}
             disabled={loading}
@@ -108,6 +112,7 @@ export default function RegisterScreen() {
           </TouchableOpacity>
 
           <TouchableOpacity
+            testID="back-to-login-button"
             style={styles.linkButton}
             onPress={() => router.back()}
           >
